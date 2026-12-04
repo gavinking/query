@@ -331,6 +331,7 @@ simple_select_expression
 scalar_expression
     : arithmetic_expression
     | string_expression
+    | character_expression
     | enum_expression
     | uuid_expression
     | datetime_expression
@@ -453,6 +454,7 @@ all_or_any_expression
 
 comparison_expression
     : string_expression comparison_operator (string_expression | all_or_any_expression)
+    | character_expression comparison_operator (character_expression | all_or_any_expression)
     | boolean_expression equality_operator (boolean_expression | all_or_any_expression)
     | enum_expression equality_operator (enum_expression | all_or_any_expression)
     | uuid_expression equality_operator (uuid_expression | all_or_any_expression)
@@ -513,6 +515,15 @@ string_expression
     | case_expression
     | function_invocation
     | string_expression '||' string_expression
+    | subquery_expression
+    ;
+
+character_expression
+    : atomic_valued_path_expression
+    | single_valued_input_parameter
+    | aggregate_expression
+    | case_expression
+    | function_invocation
     | subquery_expression
     ;
 
